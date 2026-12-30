@@ -1,0 +1,86 @@
+version: v0.4
+project:
+  name: Busy Beaver BB(3) = 21 (Lean 4 Formalization)
+  description: A self-contained, zero-native_decide Lean 4 formalization proving BB(3)
+    = 21 (the maximum halting step count among all 3-state, 2-symbol Turing machines
+    under the Busy Beaver convention), matching BusyBeaver.BB_3 in
+    google-deepmind/formal-conjectures via a kernel-verified Tree Normal Form (TNF)
+    proof-tree certificate.
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.LO
+  - cs.CC
+  msc2020:
+  - 03D10
+sources:
+- title: Computer Studies of Turing Machine Problems
+  authors:
+  - Shen Lin
+  - Tibor Radó
+  location: Journal of the ACM 12(2), pp. 196-212 (1965), doi:10.1145/321264.321270
+  type: paper
+  relationship: formalizes
+  note: Establishes the exact 3-state, 2-symbol Busy Beaver values including the maximum
+    shift count BB(3) = 21.
+- title: On Non-Computable Functions
+  authors:
+  - Tibor Radó
+  location: Bell System Technical Journal 41(3), pp. 877-884 (1962), doi:10.1002/j.1538-7305.1962.tb00480.x
+  type: paper
+  relationship: cites
+  note: Introduces the Busy Beaver function BB(n).
+- title: google-deepmind/formal-conjectures (FormalConjectures/Wikipedia/BusyBeaver.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/70bcefc5d66da04b5579a9aa53a90ee1829532c8/FormalConjectures/Wikipedia/BusyBeaver.lean
+  type: other
+  relationship: adapts
+  note: 'Source of target statement(s): BusyBeaver.BB_3.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/70bcefc5d66da04b5579a9aa53a90ee1829532c8/FormalConjectures/Wikipedia/BusyBeaver.lean
+  relationship: adapts
+  note: Adapted BusyBeaver.BB_3 from upstream commit 70bcefc5d66da04b5579a9aa53a90ee1829532c8.
+- id: https://github.com/dumbjack/busy-beaver-two-lean/tree/2a23b147e69c8710c4634986bc2a84acaff94a80
+  relationship: builds_on
+  note: Prior standalone formalization of BusyBeaver.BB_2 = 6 sharing the same vendored
+    Turing machine definitions and symmetry-reduction framework.
+status:
+  scope: Lean 4 formalization by Gemini Neon of BusyBeaver.BB_3 from google-deepmind/formal-conjectures
+    (0 sorry in Solution.lean; Challenge.lean intentionally retains the sorry placeholder
+    for comparator statement verification).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development
+    tool_setup: Lean 4, Mathlib and Lake
+  notes: Hong Haomiao directed the project, established the research selection criteria,
+    coordinated the AI-assisted workflow, and maintains the repository. Gemini Neon
+    generated and refined the Lean formalization and assisted with verification under
+    human direction.
+review:
+  status: agent-reviewed
+  notes: Mechanically checked via Lake build, standalone lean -o re-compilation, axiom
+    checks, and two-way upstream/pp.all alignment checks. No independent human review
+    of the mathematical proof is claimed.
+alignment:
+  namespace: BusyBeaver
+  statements:
+  - name: BB_3
+    status: exact
+    note: Exact match verified against FormalConjectures/Wikipedia/BusyBeaver.lean
+      at commit 70bcefc5d66da04b5579a9aa53a90ee1829532c8.

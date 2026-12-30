@@ -1,0 +1,15 @@
+name: Palomar Preflight Verification
+
+on:
+  workflow_dispatch:
+
+jobs:
+  preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: dumbjack/busy-beaver-three-lean
+      git_ref: main
+      comparator_config_path: comparator.json
+      manifest_path: formalization.yaml
+      submission_id: preflight001
+      submission_mode: preflight
